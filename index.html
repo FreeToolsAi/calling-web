@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CallingApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <audio id="ringtone" src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Electronic_chime.ogg" loop></audio>
+
+    <div id="app-container">
+
+        <!-- ==================== AUTH VIEW ==================== -->
+        <div id="auth-view" class="view">
+            <h1>WHATSAPP CLONE</h1>
+
+            <!-- Login Form -->
+            <form id="login-form">
+                <h2>Login</h2>
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <div id="login-error" class="error-msg"></div>
+                <button type="submit" class="primary-btn">Log In</button>
+                <p style="margin-top: 20px; text-align: center; color: #667781;">Don't have an account? <a href="#"
+                        id="switch-to-signup" style="color: #00a884; text-decoration: none;">Sign up</a></p>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signup-form" class="hidden">
+                <h2>Sign Up</h2>
+                <input type="email" id="signup-email" placeholder="Email" required>
+                <input type="password" id="signup-password" placeholder="Password" required>
+                <div id="signup-error" class="error-msg"></div>
+                <button type="submit" class="primary-btn">Sign Up</button>
+                <p style="margin-top: 20px; text-align: center; color: #667781;">Already have an account? <a href="#"
+                        id="switch-to-login" style="color: #00a884; text-decoration: none;">Log in</a></p>
+            </form>
+        </div>
+
+        <!-- ==================== MAIN APP VIEW ==================== -->
+        <div id="main-view" class="view hidden">
+            <header class="main-header">
+                <span class="app-title">WhatsApp</span>
+                <div class="header-actions">
+                    <button id="add-friend-btn" class="icon-btn" title="Add Friend">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+                        </svg>
+                    </button>
+                    <button id="menu-btn" class="icon-btn" title="Profile & Settings">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+            <nav class="header-nav">
+                <div id="nav-home" class="nav-tab active">CHATS</div>
+                <div id="nav-notifications" class="nav-tab">UPDATES <span class="badge hidden">0</span></div>
+                <div id="nav-calls" class="nav-tab">CALLS</div>
+            </nav>
+
+            <main id="main-content">
+                <div id="home-content" class="content-panel">
+                    <!-- Chat list will go here -->
+                    <div class="empty-state">Tap + to start a new chat</div>
+                </div>
+                <div id="notifications-content" class="content-panel hidden">
+                    <!-- Friend requests will go here -->
+                    <div class="empty-state">No new updates</div>
+                </div>
+                <div id="calls-content" class="content-panel hidden">
+                    <!-- Call logs will go here -->
+                    <div class="empty-state">No recent calls</div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ==================== CHAT VIEW ==================== -->
+        <div id="chat-view" class="view hidden">
+            <header class="chat-header">
+                <button id="chat-back-btn" class="icon-btn" style="margin-right: 5px;">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                    </svg>
+                </button>
+                <div class="chat-contact-info">
+                    <div id="chat-avatar" class="avatar-small"></div>
+                    <div class="chat-details">
+                        <span id="chat-name">User</span>
+                        <span id="chat-status"></span> <!-- Online status here -->
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button id="voice-call-btn" class="icon-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-2.2 2.2c-3.23-1.61-5.81-4.19-7.41-7.41l2.2-2.2c.27-.27.35-.66.24-1.01-.36-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 2 3 2.24 3 2.75c0 10.61 8.64 19.25 19.25 19.25.51 0 .75-.65.75-1.19V16.37c0-.55-.45-.99-.99-.99z" />
+                        </svg>
+                    </button>
+                    <button id="video-call-btn" class="icon-btn">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <div id="chat-messages">
+                <!-- Messages will appear here -->
+            </div>
+
+            <div id="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Type a message">
+                <button id="chat-send-btn" class="icon-btn">
+                    <svg viewBox="0 0 24 24">
+                        <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== CALL VIEWS ==================== -->
+        <!-- Video Call View -->
+        <div id="video-call-view" class="call-view hidden">
+            <video id="remote-video" autoplay playsinline></video>
+            <video id="local-video" autoplay playsinline muted></video>
+            <div class="call-overlay">
+                <div class="caller-info">
+                    <h2 id="video-caller-name" style="font-size: 1.5rem; font-weight: 600;">Caller Name</h2>
+                    <p style="opacity: 0.8;">Video Call</p>
+                </div>
+                <div class="call-controls">
+                    <button id="toggle-camera-btn" class="call-btn active" title="Toggle Camera">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                        </svg>
+                    </button>
+                    <button id="toggle-mic-btn" class="call-btn active" title="Toggle Mic">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                            <path fill="currentColor"
+                                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                        </svg>
+                    </button>
+                    <button id="end-video-call-btn" class="call-btn end-call">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 9c-1.6 0-3.15.25-4.6.72-.31.1-.51.42-.44.75l.58 3.43c.07.42.48.71.9.62 1.28-.27 2.31-.48 3.56-.48s2.28.21 3.56.48c.42.09.83-.2.9-.62l.58-3.43c.07-.32-.13-.65-.44-.75C15.15 9.25 13.6 9 12 9z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voice Call View -->
+        <div id="voice-call-view" class="call-view hidden">
+            <div class="voice-call-bg">
+                <div id="voice-caller-avatar" class="avatar-large"></div>
+                <h2 id="voice-caller-name" style="color: #fff; font-size: 1.8rem; margin-bottom: 5px;">Caller Name</h2>
+                <p id="voice-call-status" style="color: rgba(255,255,22,0.7);">Calling...</p>
+            </div>
+            <audio id="remote-audio" autoplay></audio>
+            <div class="call-overlay">
+                <div class="call-controls">
+                    <button id="toggle-mic-voice-btn" class="call-btn active" title="Toggle Mic">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                            <path fill="currentColor"
+                                d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                        </svg>
+                    </button>
+                    <button id="end-voice-call-btn" class="call-btn end-call">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 9c-1.6 0-3.15.25-4.6.72-.31.1-.51.42-.44.75l.58 3.43c.07.42.48.71.9.62 1.28-.27 2.31-.48 3.56-.48s2.28.21 3.56.48c.42.09.83-.2.9-.62l.58-3.43c.07-.32-.13-.65-.44-.75C15.15 9.25 13.6 9 12 9z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MODALS ==================== -->
+
+        <!-- Profile Setup Modal -->
+        <div id="profile-setup-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Create your Profile</h2>
+                <p style="color: var(--wa-secondary-text); margin-bottom: 20px;">Profiles are visible to people you
+                    message.</p>
+                <input type="text" id="setup-username" placeholder="Username (unique)" required>
+                <input type="text" id="setup-displayname" placeholder="Display Name" required>
+                <select id="setup-gender"
+                    style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid var(--wa-border-light); border-radius: 8px; background: #f0f2f5;">
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+                <button id="save-profile-btn" class="primary-btn" style="width: 100%; margin-top: 10px;">Save
+                    Profile</button>
+            </div>
+        </div>
+
+        <!-- Add Friend Modal -->
+        <div id="add-friend-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>New Chat</h2>
+                <input type="text" id="friend-username" placeholder="Enter Username to add">
+                <div class="modal-actions">
+                    <button id="cancel-add-friend" class="secondary-btn">Cancel</button>
+                    <button id="confirm-add-friend" class="primary-btn" style="width: auto; padding: 8px 16px;">Add
+                        Contact</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile View/Edit Modal -->
+        <div id="profile-view-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Profile</h2>
+                <div class="profile-details" style="margin: 20px 0;">
+                    <div style="width: 100px; height: 100px; margin: 0 auto 15px;">
+                        <img id="profile-view-avatar" src=""
+                            style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: none;">
+                        <div id="profile-view-avatar-placeholder"
+                            style="width: 100%; height: 100%; background: #dfe5e7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: #fff;">
+                            ?</div>
+                    </div>
+
+                    <div style="text-align: left;">
+                        <label style="font-size: 0.8rem; color: var(--wa-secondary-text);">Details</label>
+                        <input type="text" id="edit-displayname" placeholder="Display Name">
+                        <select id="edit-gender"
+                            style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid var(--wa-border-light); border-radius: 8px; background: #fff;">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                        <input type="text" id="edit-username" placeholder="Username" disabled
+                            style="background: #e9edef; color: #667781; cursor: not-allowed;">
+                    </div>
+                </div>
+                <div class="modal-actions" style="justify-content: center; flex-wrap: wrap; gap: 10px;">
+                    <button id="update-profile-btn" class="primary-btn" style="width: 100%;">Update Profile</button>
+                    <button id="logout-btn" class="danger-btn" style="width: 48%;">Log Out</button>
+                    <button id="close-profile-modal" class="secondary-btn" style="width: 48%;">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Incoming Call Modal -->
+        <div id="incoming-call-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2 style="margin-bottom: 10px;">Incoming Call...</h2>
+                <div style="margin-bottom: 20px;">
+                    <p id="incoming-caller-name" style="font-size: 1.2rem; font-weight: 600;">Unknown</p>
+                    <p id="incoming-call-type" style="color: var(--wa-secondary-text);">Video Call</p>
+                </div>
+                <div class="modal-actions" style="justify-content: center; gap: 30px;">
+                    <button id="reject-call-btn" class="call-btn reject-call">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M12 9c-1.6 0-3.15.25-4.6.72-.31.1-.51.42-.44.75l.58 3.43c.07.42.48.71.9.62 1.28-.27 2.31-.48 3.56-.48s2.28.21 3.56.48c.42.09.83-.2.9-.62l.58-3.43c.07-.32-.13-.65-.44-.75C15.15 9.25 13.6 9 12 9z" />
+                        </svg>
+                    </button>
+                    <button id="accept-call-btn" class="call-btn accept-call">
+                        <svg viewBox="0 0 24 24">
+                            <path fill="currentColor"
+                                d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56-.35-.12-.74-.03-1.01.24l-2.2 2.2c-3.23-1.61-5.81-4.19-7.41-7.41l2.2-2.2c.27-.27.35-.66.24-1.01-.36-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 2 3 2.24 3 2.75c0 10.61 8.64 19.25 19.25 19.25.51 0 .75-.65.75-1.19V16.37c0-.55-.45-.99-.99-.99z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Ringtone -->
+    <audio id="ringtone" loop
+        src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU"></audio>
+
+    <!-- Firebase Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <!-- App Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
